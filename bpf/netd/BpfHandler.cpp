@@ -172,7 +172,8 @@ static Result<void> initPrograms(const char* cg2_path) {
         }
     }
 
-    if (isAtLeast26Q4 || (isAtLeast26Q2 && isAtLeastKernelVersion(6, 1))) {
+    if ((isAtLeast26Q4 && isAtLeastKernelVersion(5, 15)) ||
+        (isAtLeast26Q2 && isAtLeastKernelVersion(6, 1))) {
         RETURN_IF_NOT_OK(attachProgramToCgroup(CGROUP_SOCKOPS_PROG_PATH,
                                     cg_fd, BPF_CGROUP_SOCK_OPS));
     }
@@ -214,7 +215,8 @@ static Result<void> initPrograms(const char* cg2_path) {
         }
     }
 
-    if (isAtLeast26Q4 || (isAtLeast26Q2 && isAtLeastKernelVersion(6, 1))) {
+    if ((isAtLeast26Q4 && isAtLeastKernelVersion(5, 15)) ||
+        (isAtLeast26Q2 && isAtLeastKernelVersion(6, 1))) {
         if (queryProgram(cg_fd, BPF_CGROUP_SOCK_OPS) <= 0) abort();
     }
 
